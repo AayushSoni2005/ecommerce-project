@@ -1,0 +1,34 @@
+server:
+  port: 8082
+  
+spring:
+ kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: notification-group
+      auto-offset-reset: earliest
+      key-deserializer:
+        org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.package: "*"
+        
+ mail:
+  host: smtp.gmail.com
+  port: 587
+  username: ${MAIL_USERNAME:your-email@example.com}
+  password: ${MAIL_PASSWORD:your_mail_app_password}
+  properties:
+    mail:
+      smtp:
+        auth: true
+        starttls:
+          enable: true
+          
+          
+          
+          
+twilio:
+  account-sid: ${TWILIO_ACCOUNT_SID:your_twilio_account_sid}
+  auth-token: ${TWILIO_AUTH_TOKEN:your_twilio_auth_token}
+  from-number: ${TWILIO_FROM_NUMBER:your_twilio_from_number}

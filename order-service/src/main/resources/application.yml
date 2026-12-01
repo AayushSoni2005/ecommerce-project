@@ -1,0 +1,22 @@
+spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        "[enable.idempotence]": true
+        "[max.in.flight.requests.per.connection]": 5
+        reties: 10
+        "[delivery.timeout.ms]": 120000
+        "[request.timeout.ms]": 30000
+        "[compression.type]": lz4
+      
+  datasource:
+    url: jdbc:mysql://localhost:3306/order_db
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:your_db_password}
+  jpa:
+    hibernate:
+      ddl-auto: update
